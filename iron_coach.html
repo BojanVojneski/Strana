@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON ECHO — High Intensity Bodybuilding Systems</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px; background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+  }
+
+  .nav-logo { font-family: 'Black Han Sans', sans-serif; font-size: 1.4rem; letter-spacing: 0.3em; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--rust); }
+  .nav-links { display: flex; gap: 40px; align-items: center; list-style: none; }
+  .nav-links a { color: var(--ash); text-decoration: none; font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.25em; text-transform: uppercase; }
+  .nav-links a:hover { color: var(--white); }
+  .nav-links .accent-link { color: var(--rust); font-weight: 600; }
+
+  .hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; padding: 120px 60px 80px; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 75% 50%, rgba(192,57,43,0.1) 0%, transparent 70%), linear-gradient(180deg, #080808 0%, #0e0a0a 100%); }
+  .hero-content { position: relative; z-index: 2; max-width: 950px; }
+
+  .hero-overline { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--rust); margin-bottom: 24px; display: flex; align-items: center; gap: 16px; }
+  .hero-overline::before { content: ''; width: 40px; height: 1px; background: var(--rust); }
+
+  .hero-title { font-family: 'Black Han Sans', sans-serif; font-size: clamp(3.8rem, 11vw, 9.5rem); line-height: 0.9; letter-spacing: -0.02em; color: var(--white); }
+  .hero-title .break { display: block; }
+  .hero-title .accent { color: var(--rust); }
+  .hero-title .hollow { -webkit-text-stroke: 1px rgba(240,236,228,0.25); color: transparent; }
+
+  .hero-subtitle { margin-top: 40px; font-size: 1.1rem; font-weight: 300; color: var(--ash); max-width: 520px; line-height: 1.7; }
+  .hero-cta { margin-top: 56px; display: flex; gap: 20px; align-items: center; }
+
+  .stats-bar { background: var(--iron); border-top: 1px solid rgba(192,57,43,0.15); border-bottom: 1px solid rgba(192,57,43,0.15); padding: 36px 60px; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { text-align: center; padding: 0 20px; border-right: 1px solid rgba(255,255,255,0.05); }
+  .stat:last-child { border-right: none; }
+  .stat-number { font-family: 'Black Han Sans', sans-serif; font-size: 3rem; color: var(--rust); line-height: 1; }
+  .stat-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--ash); margin-top: 8px; display: block; }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; } .nav-links { display: none; }
+    .hero { padding: 120px 24px 60px; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 32px 24px; gap: 24px; }
+    .stat { border-right: none; }
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">IRON<span>ECHO</span></a>
+    <ul class="nav-links">
+      <li><a href="apply.html" class="accent-link">Apply Protocols</a></li>
+      <li><a href="apply.html?action=login" style="border-left: 1px solid rgba(255,255,255,0.15); padding-left: 20px;">Client Portal</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-overline">Hypertrophy Split Integration Matrix</div>
+        <h1 class="hero-title">
+          <span class="break">LOW VOLUME</span>
+          <span class="break accent">MAX EXHAUSTION</span>
+          <span class="break hollow">BODYBUILDING</span>
+        </h1>
+        <p class="hero-subtitle">
+          Engineered strict 2-set bodybuilding loops driven directly to terminal mechanical failure. Optimized tracking metrics and execution cues scheduled exactly twice per week.
+        </p>
+        <div class="hero-cta">
+          <a href="apply.html" class="btn btn-primary"><span>Initiate Vetting</span></a>
+          <a href="apply.html?action=login" class="btn btn-secondary"><span>Portal Access</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-bar">
+      <div class="stat">
+        <span class="stat-number">2</span>
+        <span class="stat-label">Work Sets Maximum</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">100%</span>
+        <span class="stat-label">Intensity Limit (Failure)</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">2×</span>
+        <span class="stat-label">Weekly Frequency Cap</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">PPL</span>
+        <span class="stat-label">Target Split Rotation</span>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
+
