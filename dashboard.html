@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON ECHO — Bodybuilding Hypertrophy Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { cursor: default; overflow-x: hidden; }
+  
+  .dash-wrapper {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR SEMANTICS */
+  .sidebar {
+    background: var(--void);
+    border-right: 1px solid rgba(192,57,43,0.15);
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 240px;
+    display: flex;
+    flex-direction: column;
+    z-index: 50;
+  }
+
+  .sidebar-logo {
+    padding: 28px 24px 24px;
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.3em;
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+  }
+  .sidebar-logo span { color: var(--rust); }
+
+  .sidebar-user { padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .sidebar-avatar {
+    width: 42px; height: 42px; background: var(--iron);
+    border: 1px solid var(--rust); display: flex;
+    align-items: center; justify-content: center;
+    font-family: 'Black Han Sans', sans-serif; color: var(--rust); margin-bottom: 10px;
+  }
+  .sidebar-name { display: block; font-size: 0.85rem; font-weight: 600; color: var(--white); }
+  .sidebar-plan { display: block; font-size: 0.7rem; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-top: 2px; }
+
+  .sidebar-nav { flex: 1; padding: 16px 0; list-style: none; }
+  .sidebar-nav a {
+    display: flex; align-items: center; gap: 12px; padding: 14px 24px;
+    font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase; color: var(--ash); text-decoration: none;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .sidebar-nav a:hover { color: var(--white); background: rgba(255,255,255,0.02); }
+  .sidebar-nav a.active { color: var(--white); background: rgba(192,57,43,0.1); border-left: 3px solid var(--rust); }
+
+  /* MAIN MATRIX */
+  main { margin-left: 240px; min-height: 100vh; background: var(--black); display: flex; flex-direction: column; }
+  
+  header {
+    position: sticky; top: 0; background: rgba(8,8,8,0.97); backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.04); padding: 20px 40px;
+    display: flex; justify-content: space-between; align-items: center; z-index: 40;
+  }
+  .topbar-title { font-family: 'Black Han Sans', sans-serif; font-size: 1.2rem; letter-spacing: 0.1em; color: var(--white); }
+  .topbar-protocol { font-family: 'Barlow Condensed', sans-serif; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ash); }
+  .topbar-protocol span { color: var(--rust); font-weight: 700; }
+
+  .dash-section { padding: 40px; display: none; flex: 1; }
+  .dash-section.active { display: block; }
+
+  /* METRICS TILES */
+  .stat-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; margin-bottom: 32px; background: rgba(255,255,255,0.02); }
+  .stat-card { background: var(--iron); padding: 24px; }
+  .stat-card-label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ash); }
+  .stat-card-value { font-family: 'Black Han Sans', sans-serif; font-size: 2.2rem; color: var(--white); margin-top: 6px; line-height: 1; }
+
+  .layout-grid { display: grid; grid-template-columns: 1fr 360px; gap: 32px; }
+  .panel-block { background: var(--void); border: 1px solid rgba(255,255,255,0.03); padding: 32px; margin-bottom: 32px; }
+  .panel-block-title { font-family: 'Black Han Sans', sans-serif; font-size: 1.3rem; letter-spacing: 0.05em; margin-bottom: 24px; text-transform: uppercase; border-bottom: 1px solid rgba(192,57,43,0.1); padding-bottom: 8px; }
+
+  /* LOG DATA */
+  .log-container { display: flex; flex-direction: column; gap: 2px; background: rgba(255,255,255,0.02); }
+  .log-row { display: grid; grid-template-columns: 110px 1fr auto; background: var(--iron); padding: 16px 20px; font-size: 0.9rem; align-items: center; }
+  .log-date { font-family: 'Barlow Condensed', sans-serif; color: var(--ash); font-weight: 600; }
+  .log-performance { color: var(--white); font-weight: 500; }
+  .log-badge { font-size: 0.7rem; font-family: 'Barlow Condensed', sans-serif; padding: 3px 8px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; }
+  .log-badge.failure { color: var(--white); background: var(--rust); }
+
+  .input-group { display: flex; gap: 2px; background: rgba(255,255,255,0.02); margin-top: 16px; }
+  .input-group input { flex: 1; background: var(--iron); border: none; padding: 16px 20px; color: var(--white); font-family: inherit; outline: none; }
+  .input-group button { background: var(--rust); border: none; color: var(--white); font-family: 'Barlow Condensed', sans-serif; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; padding: 0 28px; cursor: pointer; transition: background 0.2s; }
+  .input-group button:hover { background: var(--ember); }
+
+  /* CONSULTATION TERMINAL */
+  .console-box { display: flex; flex-direction: column; height: 440px; background: var(--iron); }
+  .console-bubbles { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+  .bubble-wrap { display: flex; flex-direction: column; max-width: 85%; }
+  .bubble-wrap.me { align-self: flex-end; align-items: flex-end; }
+  .bubble-wrap.them { align-self: flex-start; align-items: flex-start; }
+  .bubble { padding: 14px 18px; font-size: 0.9rem; line-height: 1.5; font-weight: 300; }
+  .me .bubble { background: var(--rust); color: var(--white); }
+  .them .bubble { background: rgba(255,255,255,0.04); color: var(--white); border-left: 2px solid var(--gold); }
+  .bubble-time { font-size: 0.65rem; color: var(--ash); margin-top: 4px; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* BODYBUILDING INTERACTIVE SECTIONS */
+  .program-tabs { display: flex; gap: 2px; background: rgba(255,255,255,0.02); margin-bottom: 24px; }
+  .split-tab { flex: 1; background: var(--iron); padding: 16px; text-align: center; font-family: 'Barlow Condensed', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ash); cursor: pointer; transition: all 0.2s ease; }
+  .split-tab.active { background: var(--rust); color: var(--white); }
+  
+  .split-banner { background: rgba(184,150,12,0.1); border: 1px solid var(--gold); padding: 16px 24px; margin-bottom: 24px; font-family: 'Barlow Condensed', sans-serif; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--white); display: flex; justify-content: space-between; }
+
+  .workout-card { background: var(--iron); padding: 28px; margin-bottom: 20px; border-left: 4px solid var(--rust); }
+  .workout-title { font-family: 'Black Han Sans', sans-serif; font-size: 1.2rem; letter-spacing: 0.05em; margin-bottom: 18px; color: var(--white); text-transform: uppercase; display: flex; justify-content: space-between; align-items: center; }
+  .workout-volume-tag { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; background: rgba(255,255,255,0.05); padding: 4px 10px; color: var(--gold); letter-spacing: 0.1em; }
+  
+  .exercise-list { display: flex; flex-direction: column; gap: 14px; }
+  .ex-row { display: grid; grid-template-columns: 1fr 220px; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.03); font-size: 0.95rem; align-items: center; }
+  .ex-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .ex-cue { display: block; font-size: 0.8rem; color: var(--ash); font-style: italic; margin-top: 4px; }
+  .ex-meta { text-align: right; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; color: var(--white); letter-spacing: 0.05em; }
+  .ex-meta span { color: var(--rust); }
+
+  @media (max-width: 1150px) {
+    .layout-grid { grid-template-columns: 1fr; }
+    .stat-cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 768px) {
+    .dash-wrapper { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    main { margin-left: 0; }
+    .stat-cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="dash-wrapper">
+    <!-- SIDEBAR NAVIGATION CONTAINER -->
+    <nav class="sidebar">
+      <a href="iron_coach.html" class="sidebar-logo">IRON<span>ECHO</span></a>
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">V</div>
+        <span class="sidebar-name">Operator: Vanguard 01</span>
+        <span class="sidebar-plan">Hypertrophy Engine</span>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a class="active"><span>⚏</span> Operations Center</a></li>
+        <li><a><span>⚡</span> Training Systems</a></li>
+        <li><a><span>📊</span> Progress Analytics</a></li>
+      </ul>
+      <div style="padding: 20px 24px; border-top: 1px solid rgba(255,255,255,0.04);">
+        <a href="iron_coach.html" style="color:var(--ash); text-decoration:none; font-family:'Barlow Condensed'; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase;">✕ Terminate Session</a>
+      </div>
+    </nav>
+
+    <!-- MAIN INTERACTIVE DISPLAY VIEW -->
+    <main>
+      <header>
+        <h1 class="topbar-title">BODYBUILDING SPLIT INTERFACE</h1>
+        <div class="topbar-protocol">FREQUENCY STIPULATION: <span>2X / WEEK ROTATION</span></div>
+      </header>
+
+      <!-- SECTION 1: OPERATIONS COMMAND HUB -->
+      <div class="dash-section active">
+        <div class="stat-cards">
+          <div class="stat-card">
+            <span class="stat-card-label">Target Mass Tracking</span>
+            <span class="stat-card-value" id="currentWeightDisplay">91.8 <span style="font-size:0.9rem; color:var(--ash);">KG</span></span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-label">Set Volume Profile</span>
+            <span class="stat-card-value" style="color:var(--gold);">2 WORK SETS</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-label">Target Target Intensity</span>
+            <span class="stat-card-value" style="color:var(--rust);">TO FAILURE</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-card-label">Target Target Frequency</span>
+            <span class="stat-card-value" style="color:#4caf50;">2x A WEEK</span>
+          </div>
+        </div>
+
+        <div class="layout-grid">
+          <section class="left-column">
+            <div class="panel-block">
+              <h2 class="panel-block-title">Execution Failure Log</h2>
+              <div class="log-container" id="performanceEntries">
+                <div class="log-row">
+                  <span class="log-date current-date-label">June 03</span>
+                  <span class="log-performance">Machine Chest Press — 110 kg x 8 reps (Elbows Flared)</span>
+                  <span class="log-badge failure">To Failure</span>
+                </div>
+                <div class="log-row">
+                  <span class="log-date">May 31</span>
+                  <span class="log-performance">Lat Pulldown — 90 kg x 9 reps (Elbows to Pockets)</span>
+                  <span class="log-badge failure">To Failure</span>
+                </div>
+              </div>
+              <div class="input-group">
+                <input type="text" placeholder="Log movement target weight, reps to structural failure..." id="performanceInput">
+                <button onclick="logPerformance()">Log Dataset</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="right-column">
+            <div class="panel-block" style="padding:0; background:transparent; border:none;">
+              <h2 class="panel-block-title">Secure Biomechanical Console</h2>
+              <div class="console-box">
+                <div class="console-bubbles" id="msgBubbles">
+                  <div class="bubble-wrap them">
+                    <div class="bubble">System parameters updated to Bodybuilding Hypertrophy Split. All sets locked strictly to 2 working sets to absolute mechanical failure. Focus explicitly on the tracking cues for maximum fiber recruitment.</div>
+                    <span class="bubble-time">Hypertrophy Engine • Admin</span>
+                  </div>
+                </div>
+                <div class="input-group" style="margin-top:0;">
+                  <input type="text" placeholder="Transmit metric updates to advisor..." id="msgInput">
+                  <button onclick="sendMsg()">Send</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- SECTION 2: BODYBUILDING SYSTEMS INTERACTIVE PLATFORM -->
+      <div class="dash-section">
+        <div class="split-banner">
+          <div>Strict Protocol Parameters: Hypertrophy Isolation Split</div>
+          <div style="color:var(--gold);">Volume Constrained: Exactly 2 Sets Taken To Concentric Failure</div>
+        </div>
+
+        <div class="program-tabs">
+          <div class="split-tab active">Push Matrix</div>
+          <div class="split-tab">Pull Matrix</div>
+          <div class="split-tab">Legs Matrix</div>
+        </div>
+        
+        <!-- PUSH PANEL -->
+        <div id="workoutPush">
+          <div class="workout-card">
+            <div class="workout-title">
+              <span>Panel A: Anterior / Lateral Upper Chain Drive</span>
+              <span class="workout-volume-tag">2 SETS PER MOVEMENT TO FAILURE</span>
+            </div>
+            <div class="exercise-list">
+              <div class="ex-row">
+                <div>
+                  <strong>Machine Chest Press</strong>
+                  <span class="ex-cue">Execution Cue: Elbows flared</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>Incline Barbell Bench</strong>
+                  <span class="ex-cue">Execution Cue: Elbows tucked</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>Cable Lateral Raises</strong>
+                  <span class="ex-cue">Execution Cue: Sweeping arms to edges of room</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>Overhead Press (OHP)</strong>
+                  <span class="ex-cue">Execution Cue: Elbows flared, top half of ROM</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>JM Press</strong>
+                  <span class="ex-cue">Execution Cue: Upper arm moving</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>Tricep Extension</strong>
+                  <span class="ex-cue">Execution Cue: Upper arm locked in place</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PULL PANEL -->
+        <div id="workoutPull" style="display: none;">
+          <div class="workout-card">
+            <div class="workout-title">
+              <span>Panel B: Posterior Upper Chain / Flexion Axis</span>
+              <span class="workout-volume-tag">2 SETS PER MOVEMENT TO FAILURE</span>
+            </div>
+            <div class="exercise-list">
+              <div class="ex-row">
+                <div>
+                  <strong>Lat Pulldown</strong>
+                  <span class="ex-cue">Execution Cue: Elbows into pockets</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>Chest Supported T-Bar Row</strong>
+                  <span class="ex-cue">Execution Cue: Elbows flared pulling straight back</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>Row Elbow In</strong>
+                  <span class="ex-cue">Execution Cue: String attached to elbow pulling straight back towards hip</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>Rear Delt Fly</strong>
+                  <span class="ex-cue">Execution Cue: Line of pull isolated to posterior deltoid axis</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>Preacher Curl</strong>
+                  <span class="ex-cue">Execution Cue: Elbow dug into pad</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>Bayesian Curls</strong>
+                  <span class="ex-cue">Execution Cue: Upper arm locked in place</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEGS PANEL -->
+        <div id="workoutLegs" style="display: none;">
+          <div class="workout-card">
+            <div class="workout-title">
+              <span>Panel C: Lower Extremity Base / Core Stability</span>
+              <span class="workout-volume-tag">2 SETS PER MOVEMENT TO FAILURE</span>
+            </div>
+            <div class="exercise-list">
+              <div class="ex-row">
+                <div>
+                  <strong>Back Squat</strong>
+                  <span class="ex-cue">Execution Cue: Hips back, drive through the heels</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>SLDL</strong>
+                  <span class="ex-cue">Execution Cue: Push hips to the wall behind you</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>Seated Leg Curl</strong>
+                  <span class="ex-cue">Execution Cue: Heels to the floor, keep toes pointed up</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+                <div>
+                  <strong>Leg Extensions</strong>
+                  <span class="ex-cue">Execution Cue: Pause at the top, knees straight</span>
+                </div>
+                <span class="ex-meta">2 Sets × <span>To Failure</span></span>
+              </div>
+              <div class="ex-row">
+         
