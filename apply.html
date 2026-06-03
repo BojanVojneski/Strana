@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRON ECHO — Bodybuilding Systems Intake</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow+Condensed:wght@300;400;600;700;900&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  nav {
+    position: fixed;
+    top: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px; background: linear-gradient(to bottom, rgba(8,8,8,0.98), transparent);
+  }
+
+  .nav-logo { font-family: 'Black Han Sans', sans-serif; font-size: 1.4rem; letter-spacing: 0.3em; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--rust); }
+
+  .nav-back { font-family: 'Barlow Condensed', sans-serif; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--ash); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+  .nav-back::before { content: '←'; font-size: 1rem; }
+  .nav-back:hover { color: var(--white); }
+
+  .page-wrapper { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+  .vertical-divider { position: fixed; left: 50%; top: 80px; bottom: 80px; width: 1px; background: rgba(192,57,43,0.15); pointer-events: none; z-index: 10; }
+
+  .apply-panel { background: var(--void); padding: 140px 64px 80px; border-right: 1px solid rgba(192,57,43,0.05); }
+  .login-panel { background: var(--black); padding: 140px 64px 80px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+  .login-inner { max-width: 380px; width: 100%; }
+  .panel-header { margin-bottom: 40px; }
+  .panel-overline { font-family: 'Barlow Condensed', sans-serif; font-size: 0.7rem; letter-spacing: 0.5em; text-transform: uppercase; color: var(--rust); margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+  .panel-overline::before { content: ''; width: 20px; height: 1px; background: var(--rust); }
+
+  .panel-title { font-family: 'Black Han Sans', sans-serif; font-size: 2.8rem; line-height: 0.95; color: var(--white); }
+  .panel-sub { margin-top: 14px; font-size: 0.88rem; color: var(--ash); line-height: 1.7; }
+
+  .apply-form, .login-form { display: flex; flex-direction: column; gap: 2px; }
+  .field { display: flex; flex-direction: column; background: var(--iron); padding: 18px 22px; }
+  .field label { font-family: 'Barlow Condensed', sans-serif; font-size: 0.62rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--rust); margin-bottom: 6px; }
+  .field input { background: transparent; border: none; outline: none; color: var(--white); font-family: 'Barlow', sans-serif; font-size: 0.95rem; }
+
+  .success-state { display: none; text-align: center; padding: 40px 20px; }
+  .success-state.visible { display: block; }
+
+  .mobile-toggle-bars { display: none; }
+
+  @media (max-width: 900px) {
+    .page-wrapper { grid-template-columns: 1fr; }
+    .vertical-divider { display: none; }
+    .mobile-toggle-bars { display: flex; background: var(--iron); margin-top: 80px; border-bottom: 1px solid rgba(192,57,43,0.2); }
+    .mobile-tab-btn { flex: 1; background: transparent; border: none; color: var(--ash); padding: 15px; font-family: 'Barlow Condensed', sans-serif; font-weight: bold; letter-spacing: 0.2em; text-transform: uppercase; }
+    .mobile-tab-btn.active { color: var(--white); background: rgba(192,57,43,0.15); }
+    .panel-hidden { display: none !important; }
+    .apply-panel, .login-panel { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+  <nav>
+    <a href="iron_coach.html" class="nav-logo">IRON<span>ECHO</span></a>
+    <a href="iron_coach.html" class="nav-back">Back to Platform</a>
+  </nav>
+
+  <div class="mobile-toggle-bars">
+    <button class="mobile-tab-btn active" id="tabApply" onclick="switchTab('apply')">Apply</button>
+    <button class="mobile-tab-btn" id="tabLogin" onclick="switchTab('login')">Login</button>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="vertical-divider"></div>
+
+    <!-- RECRUITMENT PANELS -->
+    <div class="apply-panel" id="applyPanel">
+      <div id="applyFormWrap">
+        <div class="panel-header">
+          <div class="panel-overline">Volume Assignment Parameters</div>
+          <h2 class="panel-title">REQUEST<br><span style="color:var(--ash);">TRANSFORMATION</span></h2>
+          <p class="panel-sub">Coaching systems are locked to low-volume hypertrophy execution models. Complete credentials below to initialize structural metric parsing.</p>
+        </div>
+
+        <form class="apply-form" id="recruitmentForm">
+          <div class="field">
+            <label>Full Structural Identity</label>
+            <input type="text" placeholder="e.g. Bruce Wayne" required>
+          </div>
+          <div class="field">
+            <label>Communication Routing Vector</label>
+            <input type="email" placeholder="name@domain.com" required>
+          </div>
+          <div class="field">
+            <label>Current Maximum Load Caps</label>
+            <input type="text" placeholder="e.g. Squat, Bench, Lat Drive metrics" required>
+          </div>
+          <button type="submit" class="btn btn-primary" style="margin-top: 20px;"><span>Transmit Application Logs</span></button>
+        </form>
+      </div>
+
+      <div class="success-state" id="successState">
+        <h3 style="font-family:'Black Han Sans'; font-size:2rem; color:var(--rust);">TRANSMISSION CORES LOGGED</h3>
+        <p style="color:var(--ash); margin-top:10px;">Vetting calculations initialization complete. Check communication vectors for deployment confirmations.</p>
+      </div>
+    </div>
+
+    <!-- ENCRYPTED PORTAL ACCESSIBILITY -->
+    <div class="login-panel" id="loginPanel">
+      <div class="login-inner">
+        <div class="panel-header">
+          <div class="panel-overline">Operational Platform Interface</div>
+          <h2 class="panel-title">ENTER<br><span style="color:var(--ash);">MATRIX</span></h2>
+          <p class="panel-sub">Provide validated security credentials to log intensity variables directly into your active dashboard layout.</p>
+        </div>
+
+        <form class="login-form" id="loginForm">
+          <div class="field">
+            <label>Operator Security Tag</label>
+            <input type="text" placeholder="Username / ID" required id="userTag">
+          </div>
+          <div class="field">
+            <label>Secure Passphrase Signature</label>
+            <input type="password" placeholder="••••••••••••" required id="userPass">
+          </div>
+          <button type="submit" class="btn btn-primary btn-login" style="margin-top: 20px;"><span>Verify Matrix Credentials</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('action') === 'login') {
+        switchTab('login');
+        if (window.innerWidth <= 900) {
+          const loginPanel = document.getElementById('loginPanel');
+          if (loginPanel) loginPanel.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+    });
+
+    document.getElementById('recruitmentForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      document.getElementById('applyFormWrap').style.display = 'none';
+      document.getElementById('successState').classList.add('visible');
+    });
+
+    // Test Operator Login Validation Hook
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const userTag = document.getElementById('userTag').value.trim();
+      const userPass = document.getElementById('userPass').value.trim();
+      const submitBtn = this.querySelector('.btn-login');
+      const btnSpan = submitBtn ? submitBtn.querySelector('span') : null;
+
+      if (userTag === 'vanguard01' && userPass === 'password123') {
+        if (btnSpan) btnSpan.textContent = "Validating Neural Keys...";
+        if (submitBtn) submitBtn.style.backgroundColor = 'var(--gold)';
+        setTimeout(() => { window.location.href = 'dashboard.html'; }, 800);
+      } else {
+        if (btnSpan) btnSpan.textContent = "ACCESS REJECTED — Invalid Operator Signature";
+        if (submitBtn) submitBtn.style.backgroundColor = '#7a1d1d';
+        setTimeout(() => {
+          if (btnSpan) btnSpan.textContent = "Verify Matrix Credentials";
+          if (submitBtn) submitBtn.style.backgroundColor = '';
+        }, 2000);
+      }
+    });
+
+    function switchTab(target) {
+      const applyPanel = document.getElementById('applyPanel');
+      const loginPanel = document.getElementById('loginPanel');
+      const tabApply = document.getElementById('tabApply');
+      const tabLogin = document.getElementById('tabLogin');
+
+      if (target === 'apply') {
+        applyPanel.classList.remove('panel-hidden');
+        loginPanel.classList.add('panel-hidden');
+        if (tabApply) tabApply.classList.add('active');
+        if (tabLogin) tabLogin.classList.remove('active');
+      } else {
+        loginPanel.classList.remove('panel-hidden');
+        applyPanel.classList.add('panel-hidden');
+        if (tabLogin) tabLogin.classList.add('active');
+        if (tabApply) tabApply.classList.remove('active');
+      }
+    }
+  </script>
+</body>
+</html>
+
