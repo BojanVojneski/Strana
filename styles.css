@@ -1,0 +1,61 @@
+
+:root {
+  --black: #080808;
+  --void: #0c0c0c;
+  --iron: #161616;
+  --rust: #c0392b;
+  --ember: #e74c3c;
+  --ash: #8c8c8c;
+  --bone: #d5d1c9;
+  --white: #f5f2eb;
+  --gold: #b8960c;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--black); }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Barlow', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+/* Technical Noise Underlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.98' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.015'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.btn {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 18px 40px;
+  display: inline-block;
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--rust);
+  color: var(--white);
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.btn-primary:hover { background: var(--ember); transform: translateY(-1px); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--bone);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.btn-secondary:hover { color: var(--white); border-color: var(--rust); background: rgba(192,57,43,0.04); }
